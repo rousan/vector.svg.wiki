@@ -36,8 +36,8 @@ The `Vector.Element` class is the Base class for all the SVG DOM wrapper element
 is used to wrap `SVGElement` native interface and its subclasses.
 This class provides some basic methods that all the wrappers inherit.
 
-For those elements which has no wrapper implemented yet in `Vector.svg`, the
-`Vector.Element` interface is used as wrapper class.
+For those elements which have no wrapper implemented yet in `Vector.svg`, the
+`Vector.Element` interface is used as the wrapper class.
 
 ```javascript
 var paper = Vector("paper", 400, 300);
@@ -52,7 +52,7 @@ title.textContent("This is 100x100 rect");
 
 ##### `prototype.attr()`
 
-This method is frequently used to manipulate attributes of a element. 
+This method is frequently used to manipulate attributes of an element. 
 
 All the forms are:
 
@@ -236,7 +236,7 @@ alert(rect.length());
 `Vector.SVG` is a subclass of `Vector.Graphics`.<br/>
 It implements `ShapeContainer` and `StructuralContainer` classes.<br/>
 
-This class represents the inner `<svg>` element i.e. nested svg document.
+This class represents the inner `<svg>` element i.e. nested SVG document.
 
 ```javascript
 var paper = Vector("paper", 600, 300);
@@ -265,7 +265,7 @@ Sets and gets the value of `height` attribute.
 
 ##### `prototype.size()`
 
-Sets and gets the size of the `<svg>` element in shortcut.
+Sets and gets the size of the `<svg>` element in the shortcut.
 
 It is equivalent to:
 
@@ -346,7 +346,7 @@ paper.circle(70)
 ##### `prototype.defs()`
 
 There is only one `<defs>` element for every SVG document and that resides
-as the direct child of the the outer most `<svg>` element.
+as the direct child of the outer most `<svg>` element.
 This instance can be accessed by `defs()` method.
 
 ```javascript
@@ -390,7 +390,7 @@ Sets and gets the value of `height` attribute.
 
 ##### `prototype.size()`
 
-Sets and gets the size of the `<rect>` element in shortcut.
+Sets and gets the size of the `<rect>` element in a shortcut.
 
 It is equivalent to:
 
@@ -451,7 +451,7 @@ path.d("M0,0H50A20,20,0,1,0,150,50v40C100,125,0,85,0,85z")
 
 ##### `prototype.d()`
 
-Sets and gets the path string i.e. the value of `d` attribute. 
+Sets and gets the path string i.e. the value of  `d` attribute. 
 
 #### `Vector.Line`
 
@@ -476,7 +476,7 @@ Sets and gets the value of `x1` attribute.
 
 ##### `prototype.y1()`
 
-Sets ans gets the value of `y1` attribute.
+Sets and gets the value of `y1` attribute.
 
 ##### `prototype.x2()`
 
@@ -595,7 +595,7 @@ Elements that are descendants of a `<defs>` are not rendered directly.
 For understandability and accessibility reasons, it is recommended that, 
 whenever possible, referenced elements be defined inside of the `<defs>` element.
 There is only one `<defs>` element for every SVG document and that resides
-as the direct child of the the outer most `<svg>` element.
+as the direct child of the outer most `<svg>` element.
 This instance can be accessed by `defs()` method on the `Vector.SVDoc` instance.
 
 ```javascript
@@ -748,7 +748,7 @@ paper.use()
 
 #### The `Vector()` function
 
-This function is called before any drawing. It returns a `Element.SVGDoc` instance
+This function is called before any drawing. It returns an `Element.SVGDoc` instance
 and provides a drawing paper to draw on it.
 
 The syntax is:
@@ -764,9 +764,9 @@ Where,
 `SVGDoc` instance which is not attached to the document DOM tree initially, and 
 it can be attached by calling `paper.container()` method.
 
-* `width` : The width of the newly created svg document. Default value is `100%`,
+* `width` : The width of the newly created SVG document. Default value is `100%`,
 
-* `hieght` : The height of the newly created svg document. Default value is `100%`.
+* `height` : The height of the newly created SVG document. The default value is `100%`.
 
 Example:
 
@@ -798,7 +798,7 @@ paper.container(container);
 
 This method copies all own properties(enumerable and non-enumerable)
 carefully with descriptors from source objects to target object and merges them.
-It does not make deep copy of properties.
+It does not make a deep copy of properties.
 
 The syntax is:
 
@@ -850,7 +850,7 @@ alert(Object.getOwnPropertyNames(target));
 
 #### `Vector.createElement()`
 
-Creates a SVG element for the specified tag name and returns the actual svg dom node,
+Creates an SVG element for the specified tag name and returns the actual SVG dom node,
 not the wrapper one.
 
 The syntax is:
@@ -861,9 +861,9 @@ var element = Vector.createElement(tagName);
 
 Where,
 
-* `tagName` : The tag name of the svg element that will be created.
+* `tagName` : The tag name of the SVG element that will be created.
 
-It returns the newly created svg dom node.
+It returns the newly created SVG dom node.
 
 Example:
 
@@ -879,7 +879,7 @@ paper.insert(rect);
 
 #### `Vector.setAttribute()`
 
-Sets attribute to a SVG DOM Element.
+Sets attribute to an SVG DOM Element.
 
 The syntax is:
 
@@ -899,7 +899,7 @@ Where,
 
 #### `Vector.setAttributes()`
 
-Sets multiple attributes to a SVG DOM Element.
+Sets multiple attributes to an SVG DOM Element.
 
 The syntax is:
 
@@ -917,7 +917,7 @@ Where,
 
 #### `Vector.hasAttribute()`
 
-Checks whether the attribute exists in a SVG DOM Element or not.
+Checks whether the attribute exists in an SVG DOM Element or not.
 
 The syntax is:
 
@@ -937,7 +937,7 @@ It returns true or false.
 
 #### `Vector.getAttribute()`
 
-Returns attribute value from a SVG DOM element in string.
+Returns attribute value from an SVG DOM element in string.
 
 The syntax is:
 
@@ -1014,7 +1014,7 @@ alert(uniqueValues);
 
 #### `Vector.wrap()`
 
-It wraps a existing SVG DOM node with a appropriate wrapper class.
+It wraps an existing SVG DOM node with an appropriate wrapper class.
 
 The syntax is:
 
@@ -1027,8 +1027,8 @@ Where,
 * `svgDOMNode` : Any svg dom node
 
 If `svgDOMNode` is not a `SVGElement` then it returns `null`,
-and if `svgDOMNode` is already wrapped then previous wrapper will be returned,
-otherwise a new wrapper object will be returned of appropriate wrapper class.
+and if `svgDOMNode` is already wrapped then the previous wrapper will be returned,
+otherwise, a new wrapper object will be returned of appropriate wrapper class.
 
 Example:
 
@@ -1047,7 +1047,7 @@ paper.append(rect);
 
 #### `Vector.isWrapped()`
 
-Checks if a SVG dom element is wrapped or not.
+Checks if an SVG dom element is wrapped or not.
 
 The syntax is:
 
@@ -1105,7 +1105,7 @@ Where,
 
 * `arr` : Any array or array-like object
 
-It returns a new array, it does'nt alter the main array.
+It returns a new array, it doesn't alter the main array.
 
 Example:
 
@@ -1118,7 +1118,7 @@ alert(arrWithoutHoles);
 #### `Vector.points()`
 
 It formats a pointString (the `points` attribute value of Polygon or Polyline) 
-as a array of points. Every point in array is a object containing `x`
+as an array of points. Every point in array is an object containing `x`
 and `y` properties.
 
 The syntax is:
@@ -1131,7 +1131,7 @@ Where,
 
 * `pointString` : A point-string value
 
-It returns a new array of points, every point is a object containing two
+It returns a new array of points, every point is an object containing two
 coordinates `x` and `y`.
 
 Example:
@@ -1182,7 +1182,7 @@ alert("This browser is " + (v ? "" : "not ") + "IE or Edge");
 
 #### `Vector.isFirefox()`
 
-Checks if the current browser is firefox or not.
+Checks if the current browser is Firefox or not.
 
 ```javascript
 var v = Vector.isFirefox();
@@ -1190,7 +1190,7 @@ alert("This browser is " + (v ? "" : "not ") + "firefox");
 ```
 #### `Vector.distance()`
 
-Calculates distance between two points.
+Calculates the distance between two points.
 
 The syntax is:
 
@@ -1228,7 +1228,7 @@ else
 
 #### `Vector.ns`
 
-It is a object containing of necessary namespace URIs.
+It is an object containing necessary namespace URIs.
 
 * `ns.svg` : SVG namespace URI,
 
@@ -1243,12 +1243,12 @@ It is a object containing of necessary namespace URIs.
 
 ### DOM Manipulation
 
-These are SVG Document Tree manipulation APIs and are available to all svg
+These are SVG Document Tree manipulation APIs and are available to all SVG
 wrapper elements. 
 
 #### `Element.prototype.children()`
 
-Returns all direct child svg elements as an array of wrappers.
+Returns all direct child SVG elements as an array of wrappers.
 
 The syntax is:
 
@@ -1328,7 +1328,7 @@ g.append(paper.rect(100, 100).attr("fill", "purple"))
 
 #### `Element.prototype.remove()`
 
-Removes an element or an element of the given index from parent.
+Removes an element or an element of the given index from the parent.
 
 The syntax is:
 
@@ -1344,7 +1344,7 @@ It returns current element for chaining.
 
 #### `Element.prototype.has()`
 
-Checks whether a element is a child of the parent.
+Checks whether an element is a child of the parent.
 
 The syntax is:
 
@@ -1395,12 +1395,12 @@ It returns current element for chaining.
 
 ### Events
 
-These are SVG DOM event APIs and are available to all svg
+These are SVG DOM event APIs and are available to all SVG
 wrapper elements.
 
 #### `Element.prototype.on()`
 
-Adds event listener to an element. You can even add multiple listeners on a single
+Adds an event listener to an element. You can even add multiple listeners on a single
 event type and also you can attach any custom events.
 
 The syntax is:
@@ -1417,8 +1417,8 @@ Where,
 
 * `context` : `this` value when the listener is called. Default value is element itself,
 
-* `useCapture` : a `Boolean` value indicating that events of this type will be dispatched to the registered 
-listener before being dispatched to any `EventTarget` beneath it in the DOM tree.
+* `useCapture` : a `Boolean` value indicating that events of this type will be dispatched to the registered listener
+ before being dispatched to any `EventTarget` beneath it in the DOM tree.
 
 Note: Old `IE` browsers does'nt support `useCapture` parameter.
 
