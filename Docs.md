@@ -1,4 +1,48 @@
-## Reference
+### Getting Started
+
+First of all, create a HTML page consisting of a HTML element with an `id` attribute and ready to serve as the container of the drawing:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vector.svg Getting Started</title>
+</head>
+<body>
+
+<div id="paper"></div>
+
+</body>
+</html>
+```
+
+Then, create a SVG Document within the container element:
+
+```javascript
+var paper = Vector("paper", 400, 300);
+```
+
+Now, lets create some basic shapes:
+
+```javascript
+var paper = Vector("paper", 400, 300);
+
+var circle = paper.circle(50).cx(60).cy(60);
+circle.attr("stroke", "red")
+      .attr("fill", "purple");
+
+var rect = paper.rect(100, 100).x(100).y(100);
+rect.attr("stroke", "purple")
+    .attr("fill", "green");
+```
+
+That's it. [Here](https://jsfiddle.net/rousan/u25uoLny/) is the `JSFiddle` link.
+
+Test all the following code snippets [Here](https://jsfiddle.net/rousan/zdw1z7ns/). Just
+copy and paste the code snippets into `jsfiddle` editor and run it. All the necessary files are already
+attached.
+
+### Reference
 
 * [Elements](#elements)
     * [`Element`](#vectorelement)
